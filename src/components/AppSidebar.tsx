@@ -1,19 +1,26 @@
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Home, HelpCircle, User, Settings, Leaf, BarChart3 } from "lucide-react";
-import { motion } from "framer-motion";
+import { Home, BarChart3, User, Play, BookOpen, Mail, ChevronDown, Leaf } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const navItems = [
+const accountSubItems = [
   { title: "Home", path: "/", icon: Home },
   { title: "Dashboard", path: "/dashboard", icon: BarChart3 },
-  { title: "How to Use", path: "/how-to-use", icon: HelpCircle },
   { title: "Profile", path: "/profile", icon: User },
-  { title: "Settings", path: "/settings", icon: Settings },
+];
+
+const mainItems = [
+  { title: "Sandbox", path: "/sandbox", icon: Play },
+  { title: "Introduction", path: "/introduction", icon: BookOpen },
+  { title: "Contact Us", path: "/contact", icon: Mail },
 ];
 
 const AppSidebar = () => {
   const [expanded, setExpanded] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(true);
   const location = useLocation();
+
+  const isAccountActive = accountSubItems.some((item) => item.path === location.pathname);
 
   return (
     <motion.aside
@@ -39,8 +46,70 @@ const AppSidebar = () => {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 flex flex-col gap-1 px-2 py-4">
-        {navItems.map((item) => {
+      <nav className="flex-1 flex flex-col gap-1 px-2 py-4 overflow-y-auto">
+        {/* Account section */}
+        <button
+          onClick={() => setAccountOpen((prev) => !prev)}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 w-full text-left ${
+            isAccountActive && !accountOpen
+              ? "bg-primary/15 text-primary"
+              : "text-muted-foreground hover:bg-accent hover:text-foreground"
+          }`}
+        >
+          <User className="w-5 h-5 shrink-0" />
+          <motion.span
+            animate={{ opacity: expanded ? 1 : 0 }}
+            className="text-sm font-medium whitespace-nowrap overflow-hidden flex-1"
+          >
+            Account
+          </motion.span>
+          <motion.div animate={{ opacity: expanded ? 1 : 0, rotate: accountOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
+            <ChevronDown className="w-4 h-4 shrink-0" />
+          </motion.div>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {accountOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              {accountSubItems.map((item) => {
+                const active = location.pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`flex items-center gap-3 rounded-xl transition-all duration-200 group ${
+                      expanded ? "pl-6 pr-3" : "px-3"
+                    } py-2 ${
+                      active
+                        ? "bg-primary/15 text-primary"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    }`}
+                  >
+                    <item.icon className="w-4 h-4 shrink-0" />
+                    <motion.span
+                      animate={{ opacity: expanded ? 1 : 0 }}
+                      className="text-sm whitespace-nowrap overflow-hidden"
+                    >
+                      {item.title}
+                    </motion.span>
+                  </Link>
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Divider */}
+        <div className="h-px bg-border/40 my-2" />
+
+        {/* Main items */}
+        {mainItems.map((item) => {
           const active = location.pathname === item.path;
           return (
             <Link
