@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Home, HelpCircle, User, Settings, Leaf } from "lucide-react";
+import { Home, HelpCircle, User, Settings, Leaf, BarChart3 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const navItems = [
