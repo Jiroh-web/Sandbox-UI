@@ -7,7 +7,7 @@ const navItems = [
   { title: "Home", path: "/", icon: Home },
   { title: "Dashboard", path: "/dashboard", icon: BarChart3 },
   { title: "How to Use", path: "/how-to-use", icon: HelpCircle },
-  { title: "User Info", path: "/user-info", icon: User },
+  { title: "Profile", path: "/profile", icon: User },
   { title: "Settings", path: "/settings", icon: Settings },
 ];
 
