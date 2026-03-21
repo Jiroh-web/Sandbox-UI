@@ -21,6 +21,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/how-to-use" element={<HowToUse />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/user-info" element={<UserInfo />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFound />} />
